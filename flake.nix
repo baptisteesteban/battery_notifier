@@ -13,7 +13,7 @@
     pkgs = import nixpkgs {inherit system;};
   in {
     devShell.${system} = pkgs.mkShell {
-      buildInputs = [pkgs.rustc pkgs.cargo];
+      buildInputs = with pkgs; [rustc cargo rust-analyzer rustfmt];
     };
 
     formatter.${system} = pkgs.alejandra;
